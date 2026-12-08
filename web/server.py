@@ -216,10 +216,10 @@ def fetch_remote_articles() -> list:
                 return json.loads(resp.read().decode("utf-8"))
         return fetch
 
-    articles = []
-    for path in ("/articles/me", "/articles/me/unpublished"):
-        articles.extend(fetch_paginated(get_page(path)))
-    return articles
+    # /articles/me/all e non /articles/me + /articles/me/unpublished: un articolo
+    # schedulato (published_at nel futuro) non compare in nessuno dei due, e
+    # sarebbe segnalato come solo_locale.
+    return fetch_paginated(get_page("/articles/me/all"))
 
 
 def get_username() -> str | None:
